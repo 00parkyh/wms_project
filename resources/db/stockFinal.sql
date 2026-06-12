@@ -1,0 +1,1 @@
+-- Deprecated placeholder. Use v6_stock.sql.

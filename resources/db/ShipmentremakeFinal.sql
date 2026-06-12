@@ -1,0 +1,1 @@
+-- Deprecated placeholder. Use v7_shipment_procedure.sql.

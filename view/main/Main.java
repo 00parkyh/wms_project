@@ -1,5 +1,7 @@
 package view.main;
 
+import util.input.AdaptersAndHandler.BufferedReaderAdapter;
+import util.input.AdaptersAndHandler.InputHandler;
 import view.login_register_view.Login_Register_View;
 
 import java.io.BufferedReader;
@@ -8,6 +10,7 @@ import java.io.InputStreamReader;
 
 public class Main {
     static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+    static InputHandler input = new InputHandler(new BufferedReaderAdapter(br));
     static Login_Register_View login_register = new Login_Register_View();
 
     public static void main(String[] args) throws Exception {
@@ -31,7 +34,7 @@ public class Main {
                     ==========================================
                     [메뉴 선택]: """);
 
-            int choice = Integer.parseInt(br.readLine());
+            int choice = input.readInt(null, 1, 3);
 
             switch (choice) {
                 case 1 -> user();
@@ -60,7 +63,7 @@ public class Main {
                     ==========================================
                     [메뉴 선택]: """);
 
-           int choice = Integer.parseInt(br.readLine());
+           int choice = input.readInt(null, 1, 5);
 
            switch (choice) {
                case 1 -> login_register.userLogin();
@@ -92,7 +95,7 @@ public class Main {
                     ==========================================
                     [메뉴 선택]: """);
 
-            int choice = Integer.parseInt(br.readLine());
+            int choice = input.readInt(null, 1, 5);
 
             switch (choice) {
                 case 1 -> login_register.adminLogin();

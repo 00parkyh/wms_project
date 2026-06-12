@@ -1,4 +1,7 @@
-insert into Stock values (1, '2025-09-26','승인 요청', 90, 1, 1, 2, 2);
-insert into Stock values (2, '2025-09-26','승인 ', 90, 2, 2, 2, 3);
-insert into Stock values (3, '2025-09-26','승인 요청', 80, 2, 3, 1, 3);
-insert into Stock values (4, '2025-09-26','승인', 120, 3, 2, 1, 1);
+INSERT INTO Stock(
+    stockingDate, stockingProcess, stock_p_quantity, itemID, warehouseID, sectionID, uID
+) VALUES
+('2025-09-26', '승인대기', 90, 1, 1, 1, 2),
+('2025-09-26', '승인',     90, 2, 2, 3, 3),
+('2025-09-26', '승인대기', 80, 2, 3, 7, 3),
+('2025-09-26', '승인',    120, 3, 2, 4, 1);

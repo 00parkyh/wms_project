@@ -35,8 +35,8 @@ public class InventoryAdminView {
              ================ [ 메뉴 선택 ] ===============
              
              1. 재고 조회               4. 창고 현황 리스트
-             2. 카테고리별 재고 조회      5. 거래처 현황 리스트
-             3. 공간별 재고 조회         6. 재고 실사 등록
+             2. 카테고리별 재고 조회      5. 거래처별 재고 현황 리스트
+             3. 공간별 재고 조회         6. 재고 입출고 로그 조회
              7. 뒤로 가기
              
              ==============================================
@@ -55,8 +55,8 @@ public class InventoryAdminView {
                     if(role.equals("Master")) {Master_Correspondent_Status_list();}
                     else if(role.equals("Admin")) {Admin_Correspondent_Status_list(mid);}
                 }
-                case 6-> Master_log_Update();
-            case 7-> {
+                case 6 -> InventoryLogSearch(role.equals("Master") ? null : mid);
+                case 7-> {
                     return;
                 }
                 default -> System.out.println("메뉴에 있는 번호를 선택해주세요.");
@@ -192,15 +192,33 @@ public class InventoryAdminView {
         System.out.println(" ");
     }
 
-    //실사
-    private void Master_log_Update() {
-        int result = invenLogController.logInventoryinsert();
+    private void InventoryLogSearch(Integer adminID) {
+        List<InvenLog> logs = invenLogController.findInventoryLogs(adminID);
+        String format = "| %-5d | %-4s | %-8d | %-8d | %-12s | %-8s | %-15s | %-8s | %-8d | %-19s |%n";
 
-        if(result >0) {
-            System.out.println("실사를 완료했습니다.");
+        System.out.println("===============================================================================================================================");
+        System.out.printf("| %-5s | %-4s | %-8s | %-8s | %-12s | %-8s | %-15s | %-8s | %-8s | %-19s |%n",
+                "로그", "구분", "이동수량", "잔여수량", "창고", "구역", "물품", "참조유형", "참조번호", "처리일시");
+        System.out.println("===============================================================================================================================");
+
+        if (logs.isEmpty()) {
+            System.out.println("재고 입출고 로그가 없습니다.");
         } else {
-            System.out.println("실사에 실패했습니다.");
+            for (InvenLog log : logs) {
+                System.out.printf(format,
+                        log.getLogID(),
+                        log.getMovementType(),
+                        log.getMovementQuantity(),
+                        log.getBalanceQuantity(),
+                        log.getWarehouseName(),
+                        log.getSectionName(),
+                        log.getItemName(),
+                        log.getReferenceType(),
+                        log.getReferenceID(),
+                        log.getMovedAt());
+            }
         }
+        System.out.println("===============================================================================================================================");
         System.out.println();
     }
 
@@ -234,7 +252,7 @@ public class InventoryAdminView {
         }
     }
     private void Admin_InvenSearch_Space(int mid) throws IOException {
-        String spacename = CategorySpace_Choice_Menu.selectCategory();
+        String spacename = CategorySpace_Choice_Menu.selectSpace();
         if (spacename != null && !spacename.isEmpty()) {
             List<Admin_searchVo_sp> asvosp = inventoryController.Admin_inven_search_sp(mid, spacename);
             CategorySpace_Choice_Menu.printSpaceSearchResult_Admin(asvosp);

@@ -1,5 +1,9 @@
 package controller.invenlog_controller;
 
+import vo.Inventorys.InvenLog;
+
+import java.util.List;
+
 public interface InvenLog_Controller {
-    public int logInventoryinsert();
+    List<InvenLog> findInventoryLogs(Integer adminID);
 }

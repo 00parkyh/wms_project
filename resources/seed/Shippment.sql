@@ -1,2 +1,5 @@
-insert into shipment values(1,'2025-09-05',130,'승인요청','운송장번호',1,1);
-insert into shipment values(2,'2025-09-05',130,'승인','운송장번호',1,1);
+INSERT INTO shipment(
+    shippingDate, Shipping_p_quantity, shippingProcess, waybill, uID, itemID, warehouseID
+) VALUES
+('2025-09-05', 5, '승인 대기', NULL, 1, 1, NULL),
+('2025-09-05', 3, '승인', '운송장번호', 2, 2, 2);

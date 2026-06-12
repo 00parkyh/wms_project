@@ -351,7 +351,8 @@ public class InventoryDAO implements Inventory_Interface {
         try(PreparedStatement ps = conn.prepareStatement("" +
                 "select customername as '등록자 이름', itemid as '가구 아이디',\n" +
                 "quantity as '수량', quantity * itemprice as '총 가격'\n" +
-                "from invenwareitem;")) {
+                "from invenwareitem where mid = ? ;")) {
+            ps.setInt(1, mid);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 Admin_correspond_listVo acl = new Admin_correspond_listVo();

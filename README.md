@@ -63,5 +63,39 @@ Java와 MySQL을 기반으로 개발되며, 관리자(Admin), 창고 관리자(S
 ## 📌 실행 방법
 1. 저장소 클론  
    ```bash
-   git clone https://github.com/LKMGIT/WMS_Project.git
-   cd WMS_Project
+   git clone https://github.com/00parkyh/wms_project.git
+   cd wms_project
+   ```
+
+2. DB 접속 설정 파일 생성
+
+   `util/dbinfo.example.properties`를 참고하여 `util/dbinfo.properties`를 생성합니다.
+
+   ```properties
+   driver=com.mysql.cj.jdbc.Driver
+   url=jdbc:mysql://localhost:3306/wms?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+   username=YOUR_DB_USERNAME
+   userpassword=YOUR_DB_PASSWORD
+   ```
+
+   `util/dbinfo.properties`는 DB 계정 정보가 포함되므로 Git에 커밋하지 않습니다.
+
+3. `resources/db`의 SQL 파일을 순서대로 실행하여 테이블, View, 트리거 및 프로시저를 생성합니다.
+
+4. 필요한 경우 `resources/seed`의 Seed SQL을 실행합니다.
+
+---
+
+## 테스트 데이터 안내
+
+- `resources/seed`에 포함된 이름, 계정, 비밀번호, 전화번호, 계좌번호 및 업무 데이터는 개발과 기능 검증을 위한 가상 테스트 데이터입니다.
+- Seed 데이터에는 실제 개인정보나 실제 운영 계정 정보가 포함되어 있지 않습니다.
+- `resources/seed/inventory_movement_demo.sql`은 입고·출고 프로시저를 호출하여 재고 이동 로그와 재고 수량 정합성을 검증하기 위한 데모 데이터입니다.
+- 운영 환경에서는 Seed SQL을 실행하지 않고 별도의 보안 정책과 암호화된 계정 정보를 사용해야 합니다.
+
+---
+
+## 보안 주의사항
+
+- DB 접속 정보, API Key, Token 등의 민감정보는 저장소에 커밋하지 않습니다.
+- 이미 외부에 노출된 접속 정보는 파일 삭제만으로 보호되지 않으므로 해당 비밀번호 또는 인증 정보를 즉시 교체해야 합니다.

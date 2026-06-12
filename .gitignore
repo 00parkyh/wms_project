@@ -2,7 +2,19 @@
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
+.idea/
+*.iml
+
+### Local database / environment settings ###
+util/dbinfo.properties
 db.properties
+.env
+.env.*
+!.env.example
+
+### Build and runtime artifacts ###
+*.class
+*.log
 test/
 
 
@@ -31,6 +43,3 @@ bin/
 ### Mac OS ###
 .DS_Store
 /test/
-*.lib/
-*.idea
-WMS_Project.iml

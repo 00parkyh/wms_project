@@ -4,6 +4,8 @@ import controller.notice_controller.NoticeControllerImpl;
 import controller.notice_controller.Notice_Controller;
 import controller.request_controller.Request_Controller;
 import util.AppSession;
+import util.input.AdaptersAndHandler.BufferedReaderAdapter;
+import util.input.AdaptersAndHandler.InputHandler;
 import view.inventory_view.InventoryAdminView;
 import view.inventory_view.InventoryUserVIew;
 import view.member_view.AdminView;
@@ -22,6 +24,7 @@ import java.io.InputStreamReader;
 
 public class User_Home_View {
     BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+    InputHandler input = new InputHandler(new BufferedReaderAdapter(br));
 
     UserView userView = new UserView();
     InventoryUserVIew inventoryUserVIew = new InventoryUserVIew();
@@ -44,7 +47,7 @@ public class User_Home_View {
                     """);
 
 
-            int choice = Integer.parseInt(br.readLine());
+            int choice = input.readInt("[메뉴 선택]: ", 1, 6);
 
             switch (choice) {
                 case 1 -> {
